@@ -37,7 +37,7 @@ dotnet build src\Karubun -c Release
 
 `src\Karubun\bin\Release\net48\Karubun.exe` ができます。
 
-配布用には `dist\Karubun-1.4.0\`（Karubun.exe・設定ファイル・はじめに.txt）とその zip を置いています。フォルダーごと好きな場所に置けば、インストールせずに使えます。`dist` は Git の管理外です。
+配布用のフォルダーと zip は `build-dist.ps1` が `dist\Karubun-<版>\` に作ります（Karubun.exe・設定ファイル・はじめに.txt）。フォルダーごと好きな場所に置けば、インストールせずに使えます。`dist` は Git の管理外です。
 
 ## 試験
 
@@ -101,7 +101,7 @@ tests\Karubun.Tests\bin\Release\net48\Karubun.Tests.exe
 
 かるぶんは [MIT ライセンス](LICENSE)のオープンソース ソフトウェアです。著作権は株式会社ハシトシステムにあります。
 
-- 入手: Microsoft Store では審査中です。それまではソースからビルドして使えます。
+- 入手: [GitHub の Releases](https://github.com/hashito/karubun/releases/latest) から ZIP をダウンロードして展開し、`Karubun.exe` を起動します。Microsoft Store では審査中です
 - 不具合の報告・要望は GitHub の Issues へ。直してくれる場合は Pull Request を歓迎します（大きな変更は先に Issue で相談してください）
 - セキュリティの問題は Issues に書かず、GitHub の「Security」→「Report a vulnerability」から知らせてください
 - MIT ライセンスが許すのはコードの利用です。アプリの名前とアイコンは、改変版を配るときは別のものに変えてください

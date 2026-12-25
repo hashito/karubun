@@ -17,7 +17,7 @@ if (Test-Path $zip) { Remove-Item $zip -Force }
 New-Item -ItemType Directory -Force $out | Out-Null
 $bin = Join-Path $root 'src\Karubun\bin\Release\net48'
 Copy-Item (Join-Path $bin 'Karubun.exe'), (Join-Path $bin 'Karubun.exe.config') $out
-Copy-Item (Join-Path $root 'README.md'), (Join-Path $root 'CHANGELOG.md') $out
+Copy-Item (Join-Path $root 'README.md'), (Join-Path $root 'CHANGELOG.md'), (Join-Path $root 'LICENSE') $out
 Copy-Item (Join-Path $root 'docs\ai.md'), (Join-Path $root 'docs\ai.en.md'), (Join-Path $root 'docs\privacy.md') $out
 @"
 かるぶん（Karubun） $version

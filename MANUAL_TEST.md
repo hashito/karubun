@@ -115,3 +115,7 @@
 １１．１５． 日本語の画面のまま `Karubun.exe ai commands '{\"args\":false,\"lang\":\"en\"}' | Out-String` → 「Line spacing 1.0」「Align top (cell)」「Text panel」など、すべての名前・説明が英語で返る（日本語が残らない）
 １１．１６． 英語の画面で検索に「cell」と打つ → 「Align top (cell)」のように、「(cell)」の前に空白が入っている
 
+## GitHub の Releases の ZIP
+
+1. Releases から `Karubun-<版>.zip` をダウンロードし、`.sha256` の値と `Get-FileHash` の結果が同じ
+2. 新しいフォルダーに展開し、LICENSE が入っている。`Karubun.exe` をダブルクリックすると起動し、アプリに出る版がリリースの版と同じ
