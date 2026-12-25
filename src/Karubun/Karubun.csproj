@@ -21,7 +21,7 @@
     <InternalsVisibleTo Include="Karubun.Tests" />
     <Resource Include="karubun.ico" />
     <EmbeddedResource Include="..\..\docs\ai.md" LogicalName="ai.md" />
-    <EmbeddedResource Include="..\..\docs\ai.en.md" LogicalName="ai.en.md" />
+    <EmbeddedResource Include="..\..\docs\ai.en.md" LogicalName="ai.en.md" WithCulture="false" />
     <EmbeddedResource Include="i18n\ja.txt" LogicalName="i18n.ja.txt" />
     <EmbeddedResource Include="i18n\en.txt" LogicalName="i18n.en.txt" />
   </ItemGroup>

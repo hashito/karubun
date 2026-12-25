@@ -2,6 +2,11 @@
 
 この形式は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) に従います。
 
+## [1.5.1] - 2026-12-25
+
+### 修正
+- 英語の画面で `karubun.exe ai help` の説明が出なかったのを直した（説明を exe に含めた）
+
 ## [1.5.0] - 2026-12-22
 
 ### 追加

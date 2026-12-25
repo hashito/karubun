@@ -2,7 +2,7 @@
   Microsoft Store に出す MSIX を作る（かるぶん）
   使い方: powershell -ExecutionPolicy Bypass -File scripts\build-msix.ps1             （Store 提出用。store/msix.json の Partner Center の値を使う）
           powershell -ExecutionPolicy Bypass -File scripts\build-msix.ps1 -LocalTest  （この PC で試す用。ID をテスト用の値にする）
-  - 先に dotnet build src\Karubun -c Release（src\Karubun\bin\Release\net48\ に Karubun.exe と en\Karubun.resources.dll ができる）
+  - 先に dotnet build src\Karubun -c Release（src\Karubun\bin\Release\net48\ に Karubun.exe ができる）
   - 出力: src\Karubun\bin\msix\ に .msix と、展開したままのフォルダ（layout）
   - Store 提出用の .msix は署名しない（Store が Microsoft の証明書で署名し直す）。-LocalTest で試すときは
     テスト用の証明書で署名してから入れる
@@ -55,7 +55,7 @@ if ($LocalTest) {
 # ---------- 並べる ----------
 if (Test-Path $Layout) { Remove-Item -Recurse -Force $Layout }
 New-Item -ItemType Directory -Force (Join-Path $Layout 'Assets') | Out-Null
-# Release の中身をそのまま（exe・config・en\Karubun.resources.dll）。デバッグ用のファイルは入れない
+# Release の中身をそのまま（exe・config）。デバッグ用のファイルは入れない
 Get-ChildItem $Bin -Recurse -File | Where-Object { $_.Extension -notin '.pdb', '.xml', '.vshost' } | ForEach-Object {
   $rel = $_.FullName.Substring($Bin.Length).TrimStart('\')
   $dst = Join-Path $Layout $rel
