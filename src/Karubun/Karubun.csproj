@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>Karubun</AssemblyName>
+    <RootNamespace>Karubun</RootNamespace>
+    <Product>かるぶん</Product>
+    <AssemblyTitle>かるぶん（Karu Bun）</AssemblyTitle>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>karubun.ico</ApplicationIcon>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <StartupObject>Karubun.UI.Program</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Speech" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="System.Printing" /><Reference Include="ReachFramework" />
+    <Using Remove="System.Net.Http" />
+    <InternalsVisibleTo Include="Karubun.Tests" />
+    <Resource Include="karubun.ico" />
+    <EmbeddedResource Include="..\..\docs\ai.md" LogicalName="ai.md" />
+    <EmbeddedResource Include="..\..\docs\ai.en.md" LogicalName="ai.en.md" />
+    <EmbeddedResource Include="i18n\ja.txt" LogicalName="i18n.ja.txt" />
+    <EmbeddedResource Include="i18n\en.txt" LogicalName="i18n.en.txt" />
+  </ItemGroup>
+</Project>

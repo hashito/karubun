@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MSIX のマニフェストのひな形。{{…}} は scripts/build-msix.ps1 が store/msix.json と Directory.Build.props の値で埋める -->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap rescap">
+
+  <Identity
+    Name="{{IdentityName}}"
+    Publisher="{{Publisher}}"
+    Version="{{Version}}"
+    ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>{{DisplayName}}</DisplayName>
+    <PublisherDisplayName>{{PublisherDisplayName}}</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <Description>{{Description}}</Description>
+  </Properties>
+
+  <Dependencies>
+    <!-- .NET Framework 4.8（WPF）の exe。Desktop Bridge のアプリは OS の .NET Framework を使う（パッケージには入れられない）。
+         4.8 は Windows 10 1903（10.0.18362）以降と Windows 11 に標準で入っているので、それより前の Windows は対象外にする -->
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="{{MinVersion}}" MaxVersionTested="{{MaxVersionTested}}" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="ja-JP" />
+    <Resource Language="en-US" />
+  </Resources>
+
+  <Applications>
+    <Application Id="App" Executable="Karubun.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="{{DisplayName}}"
+        Description="{{Description}}"
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" Square310x310Logo="Assets\Square310x310Logo.png" ShortName="{{DisplayName}}" />
+      </uap:VisualElements>
+      <Extensions>
+        <!-- かるぶん はコマンドラインで渡されたファイルを開く（Program.Main）。表示名は他社の製品名を使わず「文書」 -->
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="document">
+            <uap:DisplayName>{{FileTypeDisplayName}}</uap:DisplayName>
+            <uap:Logo>Assets\FileIcon.png</uap:Logo>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.docx</uap:FileType>
+              <uap:FileType>.docm</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <!-- WPF のデスクトップ アプリとして動くため。ネットワーク系の機能は宣言しない -->
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>
